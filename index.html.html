@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ASISTIA - Automatización de procesos empresariales con n8n. Soluciones personalizadas para email marketing, CRM, reportes y e-commerce.">
+    <meta name="keywords" content="automatización, n8n, procesos empresariales, email marketing, CRM, ASISTIA">
+    <title>ASISTIA - Automatización de Procesos Empresariales</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1s ease-out;
+        }
+
+        @keyframes slideInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.4);
+        }
+
+        .services {
+            padding: 80px 0;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: left 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .chatbot-section {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-avatar {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.bot {
+            background: #f1f3f4;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #f1f3f4;
+            padding: 12px 18px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #999;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .services-grid { grid-template-columns: 1fr; }
+            .chat-container { margin: 20px; }
+            .form-container { margin: 20px; padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>ASISTIA</h1>
+            <p>Automatiza tus procesos empresariales y potencia tu productividad con soluciones personalizadas en n8n</p>
+            <a href="#chat" class="cta-button">Solicitar Consulta Gratuita</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios de Automatización</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3>Automatización de Email Marketing</h3>
+                    <p>Configura secuencias automáticas de emails, segmentación de contactos y respuestas personalizadas que convierten leads en clientes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Integración de CRM</h3>
+                    <p>Conecta todas tus herramientas de ventas y marketing. Sincroniza datos entre plataformas automáticamente.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Reportes Automatizados</h3>
+                    <p>Genera informes automáticos de ventas, marketing y productividad. Recibe insights en tiempo real.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-commerce Automation</h3>
+                    <p>Automatiza inventarios, procesamiento de pedidos, seguimiento de envíos y atención al cliente.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Gestión de Leads</h3>
+                    <p>Captura, califica y nurture leads automáticamente. Aumenta tus conversiones significativamente.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Procesos Personalizados</h3>
+                    <p>Automatizaciones únicas diseñadas específicamente para las necesidades de tu negocio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="chat" class="chatbot-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Consulta con Nuestro Asistente de Automatización</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Descubre qué procesos puedes automatizar en tu negocio</p>
+            
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3>Asistente ASISTIA</h3>
+                        <p style="margin: 0; opacity: 0.9;">Especialista en Automatización</p>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        ¡Hola! 👋 Soy tu asistente especializado en automatización de procesos. Estoy aquí para ayudarte a identificar las mejores oportunidades de automatización para tu negocio.
+                    </div>
+                    <div class="message bot">
+                        ¿Podrías contarme un poco sobre tu negocio? ¿En qué industria trabajas y cuáles son los procesos que más tiempo te consumen actualmente?
+                    </div>
+                </div>
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu mensaje aquí...">
+                    <button class="send-button" id="sendButton">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <div class="container">
+            <h2 class="section-title">Solicitar Consulta Personalizada</h2>
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Empresa</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                    <div class="form-group">
+                        <label for="industry">Industria</label>
+                        <select id="industry" name="industry">
+                            <option value="">Selecciona tu industria</option>
+                            <option value="ecommerce">E-commerce</option>
+                            <option value="servicios">Servicios Profesionales</option>
+                            <option value="manufactura">Manufactura</option>
+                            <option value="inmobiliaria">Inmobiliaria</option>
+                            <option value="salud">Salud y Bienestar</option>
+                            <option value="educacion">Educación</option>
+                            <option value="tecnologia">Tecnología</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="automation_need">¿Qué proceso te gustaría automatizar?</label>
+                        <textarea id="automation_need" name="automation_need" rows="4" placeholder="Describe el proceso que te consume más tiempo o que te gustaría automatizar..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Presupuesto Estimado</label>
+                        <select id="budget" name="budget">
+                            <option value="">Selecciona un rango</option>
+                            <option value="500-1500">$500 - $1,500 USD</option>
+                            <option value="1500-3000">$1,500 - $3,000 USD</option>
+                            <option value="3000-5000">$3,000 - $5,000 USD</option>
+                            <option value="5000+">$5,000+ USD</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-button">Solicitar Consulta Gratuita</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Variables globales
+        let conversationData = [];
+        let leadData = {};
+
+        // Elementos del DOM
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendButton = document.getElementById('sendButton');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const contactForm = document.getElementById('contactForm');
+
+        // Respuestas del chatbot
+        const botResponses = {
+            greeting: [
+                "¡Perfecto! Me alegra saber más sobre tu negocio. ",
+                "Excelente, esa información me ayuda mucho. ",
+                "Entiendo, gracias por compartir esa información. "
+            ],
+            industry_questions: {
+                ecommerce: "Para e-commerce, solemos automatizar inventarios, procesamiento de pedidos y email marketing. ¿Cuál de estos procesos te consume más tiempo?",
+                servicios: "En servicios profesionales, automatizamos la captación de leads, seguimiento de clientes y reportes. ¿Qué proceso repetitivo te gustaría eliminar?",
+                default: "Interesante industria. ¿Podrías contarme qué tareas repetitivas realizas diariamente que crees que se podrían automatizar?"
+            },
+            follow_up: [
+                "¿Cuánto tiempo dedicas semanalmente a esta tarea?",
+                "¿Qué herramientas utilizas actualmente para este proceso?",
+                "¿Has intentado automatizar algo antes?",
+                "¿Cuál sería el impacto de automatizar esto para tu negocio?"
+            ],
+            closing: "Perfecto, con esta información nuestro equipo puede preparar una propuesta personalizada. ¿Te parece bien que un asesor te contacte en las próximas 24 horas para agendar una consulta gratuita?"
+        };
+
+        // Función para agregar mensaje al chat
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Guardar en datos de conversación
+            conversationData.push({
+                message: message,
+                isUser: isUser,
+                timestamp: new Date().toISOString()
+            });
+        }
+
+        // Función para mostrar indicador de escritura
+        function showTypingIndicator() {
+            typingIndicator.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Función para ocultar indicador de escritura
+        function hideTypingIndicator() {
+            typingIndicator.style.display = 'none';
+        }
+
+        // Función para generar respuesta del bot
+        function generateBotResponse(userMessage, messageCount) {
+            const message = userMessage.toLowerCase();
+            let response = "";
+
+            if (messageCount <= 2) {
+                // Primeras interacciones
+                const greeting = botResponses.greeting[Math.floor(Math.random() * botResponses.greeting.length)];
+                
+                if (message.includes('ecommerce') || message.includes('tienda') || message.includes('venta')) {
+                    leadData.industry = 'ecommerce';
+                    response = greeting + botResponses.industry_questions.ecommerce;
+                } else if (message.includes('servicio') || message.includes('consultor') || message.includes('agencia')) {
+                    leadData.industry = 'servicios';
+                    response = greeting + botResponses.industry_questions.servicios;
+                } else {
+                    response = greeting + botResponses.industry_questions.default;
+                }
+            } else if (messageCount <= 4) {
+                // Preguntas de seguimiento
+                const followUp = botResponses.follow_up[Math.floor(Math.random() * botResponses.follow_up.length)];
+                response = followUp;
+            } else {
+                // Cierre y derivación
+                response = botResponses.closing;
+                
+                // Pre-llenar el formulario con datos recopilados
+                setTimeout(() => {
+                    if (leadData.industry) {
+                        document.getElementById('industry').value = leadData.industry;
+                    }
+                    
+                    // Compilar necesidades de automatización
+                    let automationNeeds = conversationData
+                        .filter(item => item.isUser)
+                        .map(item => item.message)
+                        .join(' | ');
+                    
+                    document.getElementById('automation_need').value = automationNeeds;
+                    
+                    // Scroll al formulario
+                    document.querySelector('.contact-form').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }, 2000);
+            }
+
+            return response;
+        }
+
+        // Función para enviar mensaje
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+
+            // Agregar mensaje del usuario
+            addMessage(message, true);
+            chatInput.value = '';
+
+            // Mostrar indicador de escritura
+            showTypingIndicator();
+
+            // Simular delay de respuesta
+            setTimeout(() => {
+                hideTypingIndicator();
+                const userMessages = conversationData.filter(item => item.isUser).length;
+                const botResponse = generateBotResponse(message, userMessages);
+                addMessage(botResponse);
+            }, 1500 + Math.random() * 1000);
+        }
+
+        // Event listeners
+        sendButton.addEventListener('click', sendMessage);
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Manejo del formulario de contacto
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Recopilar datos del formulario
+            const formData = new FormData(contactForm);
+            const leadInfo = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                company: formData.get('company'),
+                industry: formData.get('industry'),
+                automation_need: formData.get('automation_need'),
+                budget: formData.get('budget'),
+                conversation_data: conversationData,
+                timestamp: new Date().toISOString(),
+                source: 'asistia.com'
+            };
+
+            // Aquí integrarías con tu webhook de n8n o servicio de email
+            console.log('Lead data:', leadInfo);
+            
+            // Simular envío exitoso
+            alert('¡Gracias! Hemos recibido tu solicitud. Un asesor se contactará contigo en las próximas 24 horas.');
+            
+            // Para producción, puedes usar servicios como Formspree, Netlify Forms, o tu propio webhook
+            // fetch('YOUR_WEBHOOK_URL', {
+            //     method: 'POST',
+            //     headers: {'Content-Type': 'application/json'},
+            //     body: JSON.stringify(leadInfo)
+            // });
+        });
+
+        // Smooth scrolling para el botón CTA
+        document.querySelector('.cta-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('chat').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+    </script>
+</body>
+</html>
